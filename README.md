@@ -101,12 +101,45 @@ npm start
 
 - `GET /api/categories` - 获取曲谱分类列表
 
+## 部署
+
+### 生产环境部署
+
+系统已部署在 **http://139.9.116.238**
+
+详细部署文档请参考：[部署文档](deploy/DEPLOYMENT.md)
+
+#### 快速部署到服务器
+
+```bash
+# 登录服务器
+ssh root@139.9.116.238
+
+# 克隆代码
+git clone https://github.com/Terrency/musical_score.git /var/www/musical_score
+cd /var/www/musical_score/deploy
+
+# 执行部署脚本
+chmod +x deploy.sh
+./deploy.sh
+```
+
+部署脚本会自动完成：
+- 安装系统依赖
+- 配置Python和Node.js环境
+- 构建前后端应用
+- 配置Nginx和Systemd服务
+- 启动所有服务
+
 ## 开发计划
 
 - [x] 项目初始化
-- [ ] 后端核心功能开发
-- [ ] 前端核心功能开发
-- [ ] 曲谱解析集成
+- [x] 后端核心功能开发
+- [x] 前端核心功能开发
+- [x] 部署配置
+- [ ] 曲谱解析集成（Audiveris）
+- [ ] 五线谱渲染（VexFlow）
+- [ ] 简谱渲染组件
 - [ ] 测试和优化
 
 ## 许可证

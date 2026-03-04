@@ -1,0 +1,19 @@
+[Unit]
+Description=Musical Score Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/musical_score/backend
+Environment="PATH=/var/www/musical_score/backend/venv/bin"
+Environment="FLASK_ENV=production"
+Environment="SECRET_KEY=your-production-secret-key-change-this"
+Environment="DATABASE_URL=sqlite:////var/www/musical_score/backend/musical_score.db"
+ExecStart=/var/www/musical_score/backend/venv/bin/python run.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
